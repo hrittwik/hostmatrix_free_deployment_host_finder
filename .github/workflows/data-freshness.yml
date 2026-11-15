@@ -1,0 +1,14 @@
+name: Data freshness
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      # Fails the run (and emails repo watchers) when any host is stale/unverified.
+      - run: node scripts/check-freshness.mjs --strict

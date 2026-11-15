@@ -1,0 +1,228 @@
+/* Theme tokens. Values are RGB triplets so Tailwind opacity modifiers keep working.
+   Palette: "Aurora". Brand = indigo -> violet -> fuchsia on violet-tinted neutrals.
+   Semantic colours are kept separate from brand: emerald = success, amber = caution, red = risk.
+   Light is a soft lavender-white (no pure #fff page); dark is a deep violet ink rather than pure black. */
+:root,
+:root.light {
+    color-scheme: light;
+    --bg: 246 245 252;
+    --panel: 255 255 255;
+    --panel-alpha: 0.84;
+    --panel-border: 226 223 243;
+    --glow-1: 99 102 241;
+    --glow-2: 217 70 239;
+    --glow-3: 56 189 248;
+    --glow-alpha: 0.11;
+
+    --white: 24 20 52;
+    --slate-50: 24 20 52;
+    --slate-100: 28 24 58;
+    --slate-200: 40 36 76;
+    --slate-300: 62 58 100;
+    --slate-400: 84 80 124;
+    --slate-500: 108 104 148;
+    --slate-600: 160 156 196;
+    --slate-700: 210 207 232;
+    --slate-800: 230 228 244;
+    --slate-900: 243 242 251;
+    --slate-950: 255 255 255;
+
+    /* Brand + accent text shades deepened to keep >= 4.5:1 contrast on light surfaces. */
+    --brand-300: 67 56 202;
+    --brand-400: 79 70 229;
+    --brand-500: 99 102 241;
+    --accent-300: 157 23 77;
+    --accent-400: 190 24 93;
+    --accent-500: 219 39 119;
+
+    --emerald-300: 6 95 70;
+    --emerald-400: 4 120 87;
+    --teal-300: 17 94 89;
+    --teal-400: 15 118 110;
+    --cyan-300: 21 94 117;
+    --cyan-400: 14 116 144;
+    --amber-300: 146 64 14;
+    --amber-400: 180 83 9;
+    --violet-300: 91 33 182;
+    --violet-400: 109 40 217;
+    --purple-400: 126 34 206;
+    --indigo-400: 67 56 202;
+    --blue-400: 29 78 216;
+    --red-300: 153 27 27;
+    --red-400: 185 28 28;
+}
+
+:root.dark {
+    color-scheme: dark;
+    --bg: 13 11 30;
+    --panel: 24 20 48;
+    --panel-alpha: 0.74;
+    --panel-border: 45 40 80;
+    --glow-1: 99 102 241;
+    --glow-2: 217 70 239;
+    --glow-3: 56 189 248;
+    --glow-alpha: 0.17;
+
+    --white: 250 249 255;
+    --slate-50: 248 247 252;
+    --slate-100: 240 238 250;
+    --slate-200: 228 226 245;
+    --slate-300: 207 203 232;
+    --slate-400: 163 158 200;
+    --slate-500: 124 118 168;
+    --slate-600: 88 82 130;
+    --slate-700: 58 52 98;
+    --slate-800: 38 33 68;
+    --slate-900: 21 18 42;
+    --slate-950: 10 8 22;
+
+    --brand-300: 199 210 254;
+    --brand-400: 165 180 252;
+    --brand-500: 129 140 248;
+    --accent-300: 249 168 212;
+    --accent-400: 244 114 182;
+    --accent-500: 236 72 153;
+
+    --emerald-300: 110 231 183;
+    --emerald-400: 52 211 153;
+    --teal-300: 94 234 212;
+    --teal-400: 45 212 191;
+    --cyan-300: 103 232 249;
+    --cyan-400: 34 211 238;
+    --amber-300: 252 211 77;
+    --amber-400: 251 191 36;
+    --violet-300: 196 181 253;
+    --violet-400: 167 139 250;
+    --purple-400: 192 132 252;
+    --indigo-400: 129 140 248;
+    --blue-400: 96 165 250;
+    --red-300: 252 165 165;
+    --red-400: 248 113 113;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--slate-200));
+    background-image:
+        radial-gradient(60rem 40rem at 0% -10%, rgb(var(--glow-1) / var(--glow-alpha)), transparent 60%),
+        radial-gradient(50rem 35rem at 100% 0%, rgb(var(--glow-2) / var(--glow-alpha)), transparent 60%),
+        radial-gradient(40rem 30rem at 50% 110%, rgb(var(--glow-3) / calc(var(--glow-alpha) * 0.7)), transparent 60%);
+    background-attachment: fixed;
+}
+
+code, pre {
+    font-family: 'Fira Code', ui-monospace, monospace;
+}
+
+::selection {
+    background: rgb(var(--brand-500) / 0.35);
+}
+
+/* Smooth colour change only while switching themes, never on first paint. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease !important;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb {
+    background: rgb(var(--slate-700));
+    border-radius: 999px;
+    border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--slate-600)); }
+
+.glass-panel {
+    background: rgb(var(--panel) / var(--panel-alpha));
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgb(var(--panel-border));
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+}
+
+.hero-panel {
+    background:
+        radial-gradient(30rem 20rem at 100% 100%, rgb(var(--glow-1) / 0.18), transparent 70%),
+        radial-gradient(26rem 18rem at 85% 0%, rgb(var(--glow-2) / 0.16), transparent 70%),
+        linear-gradient(135deg, rgb(var(--panel) / 0.95), rgb(var(--panel) / 0.7));
+    border: 1px solid rgb(var(--panel-border));
+}
+
+.text-gradient {
+    background-image: linear-gradient(90deg, rgb(var(--brand-400)), rgb(var(--violet-400)) 50%, rgb(var(--accent-400)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Primary call-to-action: vivid gradient with dark text for strong contrast in both themes. */
+.btn-primary {
+    background-image: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #c026d3);
+    color: #ffffff;
+    box-shadow: 0 6px 20px -8px rgb(99 102 241 / 0.55);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 10px 24px -8px rgb(124 58 237 / 0.65);
+    transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.kbd {
+    font-family: 'Fira Code', ui-monospace, monospace;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid rgb(var(--slate-700));
+    background: rgb(var(--slate-900));
+    color: rgb(var(--slate-500));
+}
+
+/* Visible, consistent keyboard focus everywhere; mouse clicks stay ring-free. */
+:focus-visible {
+    outline: 2px solid rgb(var(--brand-400));
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+input:focus-visible,
+select:focus-visible {
+    outline-offset: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0.75rem; }
+
+.theme-toggle .fa-sun { display: none; }
+.dark .theme-toggle .fa-sun { display: inline-block; }
+.dark .theme-toggle .fa-moon { display: none; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary .faq-chevron { transition: transform 0.2s ease; }
+details[open] > summary .faq-chevron { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

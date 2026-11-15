@@ -7,7 +7,7 @@
     <meta name="description" content="Compare free cloud hosting for Python, Node.js, Go, Rust, Java, PHP, Ruby, .NET, Docker and static sites. Filter by no credit card, no cold start, free database, and RAM.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://hostmatrix.bunon.xyz/">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#0d0b1e">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
     <!-- Open Graph / Twitter -->
@@ -59,28 +59,9 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                            dark: '#0b0f19',
-                            card: '#111827',
-                            border: '#1f2937'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Shared theme: palette tokens (theme.css) + Tailwind colour mapping and light/dark switch (theme.js). Must load synchronously, before first paint. -->
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Google Fonts -->
@@ -89,39 +70,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0f19;
-            color: #f3f4f6;
-        }
-        code, pre {
-            font-family: 'Fira Code', monospace;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0f19;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1f2937;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #374151;
-        }
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(31, 41, 55, 0.8);
-        }
         .ad-slot ins.adsbygoogle[data-ad-status="unfilled"] {
             display: none !important;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-900">
+<body class="min-h-screen flex flex-col antialiased">
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -129,18 +84,18 @@
                 
                 <!-- Brand Logo -->
                 <div class="flex items-center space-x-3 cursor-pointer shrink-0" onclick="switchView('explore')">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-onaccent font-black text-xl shadow-lg shadow-indigo-500/25">
                         <i class="fa-solid fa-server"></i>
                     </div>
                     <div>
-                        <span class="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">HostMatrix</span>
-                        <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 ml-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold tracking-wider uppercase">Universal Cloud Directory</span>
+                        <span class="text-xl font-extrabold text-gradient">HostMatrix</span>
+                        <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 ml-2 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-semibold tracking-wider uppercase">Universal Cloud Directory</span>
                     </div>
                 </div>
 
                 <!-- Navigation Links -->
                 <nav class="hidden md:flex items-center space-x-1">
-                    <button onclick="switchView('explore')" id="nav-explore" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-emerald-400 bg-slate-800 border border-slate-700">
+                    <button onclick="switchView('explore')" id="nav-explore" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-brand-400 bg-slate-800 border border-slate-700">
                         <i class="fa-solid fa-border-all mr-2"></i>Explore Hosts
                     </button>
                     <button onclick="switchView('matrix')" id="nav-matrix" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition">
@@ -153,8 +108,8 @@
 
                 <!-- Action Button -->
                 <div class="flex items-center space-x-3">
-                    <button onclick="switchView('quiz')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20 flex items-center">
-                        <i class="fa-solid fa-bolt mr-1.5"></i> Find My Match
+                    <button type="button" data-theme-toggle onclick="toggleTheme()" aria-pressed="true" aria-label="Switch to light theme" class="theme-toggle w-9 h-9 rounded-lg border border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white hover:border-slate-700 transition flex items-center justify-center">
+                        <i class="fa-solid fa-sun text-amber-400"></i><i class="fa-solid fa-moon text-indigo-400"></i>
                     </button>
                     <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-400 hover:text-white rounded-lg bg-slate-800">
                         <i class="fa-solid fa-bars text-lg"></i>
@@ -165,7 +120,7 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-slate-900 px-4 py-3 space-y-2">
-            <button onclick="switchView('explore'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-emerald-400 bg-slate-800">Explore Hosts</button>
+            <button onclick="switchView('explore'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-brand-400 bg-slate-800">Explore Hosts</button>
             <button onclick="switchView('matrix'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800">Comparison Matrix</button>
             <button onclick="switchView('quiz'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-amber-400 hover:bg-slate-800">Host Finder Wizard</button>
         </div>
@@ -174,40 +129,45 @@
     <!-- Notification Toast Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main id="main" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
         <!-- VIEW 1: EXPLORE HOSTS -->
         <section id="view-explore" class="view-content space-y-6">
             
             <!-- Hero Header -->
-            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 sm:p-8 border border-slate-800 shadow-2xl">
+            <div class="relative overflow-hidden rounded-2xl hero-panel p-6 sm:p-8 shadow-xl">
                 <div class="relative z-10 max-w-3xl space-y-3">
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide">
+                    <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold tracking-wide">
                         <i class="fa-solid fa-globe mr-1.5"></i> Universal Multi-Language Index
                     </span>
                     <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-                        Find Free Cloud Hosting for <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Any Language</span>
+                        Find Free Cloud Hosting for <span class="text-gradient">Any Language</span>
                     </h1>
                     <p class="text-slate-400 text-sm sm:text-base">
                         Filter free tier cloud platforms, serverless APIs, container hosting, and static providers across Python, Node.js, Go, Rust, Java, PHP, Ruby, .NET, and Docker.
                     </p>
                 </div>
-                <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            </div>
+                            </div>
 
             <!-- Filter Controls Bar -->
             <div class="glass-panel rounded-2xl p-5 space-y-5 shadow-xl">
                 
+                <!-- Project presets -->
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Start from your project</span>
+                    <div class="flex flex-wrap gap-2" id="preset-container"></div>
+                </div>
+
                 <!-- Search and Sorting -->
                 <div class="flex flex-col md:flex-row gap-4 justify-between">
                     <div class="relative flex-1">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search platforms, features, databases, or frameworks (e.g. Render, No Card, PostgreSQL, FastAPI)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 transition">
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search platforms, features, databases, or frameworks (e.g. Render, No Card, PostgreSQL, FastAPI)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 transition">
                     </div>
                     
                     <div class="flex items-center space-x-3">
                         <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider shrink-0">Sort By:</label>
-                        <select id="sort-select" onchange="applyFilters()" class="bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-emerald-500 transition">
+                        <select id="sort-select" onchange="applyFilters()" class="bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-500 transition">
                             <option value="recommended">Featured / Top Picks</option>
                             <option value="nocard">No Credit Card Required First</option>
                             <option value="ram-high">RAM Capacity (Highest)</option>
@@ -216,11 +176,20 @@
                     </div>
                 </div>
 
+                <button id="filter-toggle" onclick="toggleFilterPanel()" aria-expanded="false" aria-controls="filter-panel" class="md:hidden w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-slate-200">
+                    <span><i class="fa-solid fa-sliders mr-2 text-brand-400"></i>Filters <span id="filter-count" class="ml-1 text-xs text-brand-400"></span></span>
+                    <i id="filter-chevron" class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                </button>
+
+                <div id="filter-panel" class="hidden md:block space-y-5">
                 <!-- Language Pill Filters -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-xs font-semibold text-slate-400 uppercase tracking-wider">
                         <span>Language / Stack Category</span>
-                        <button onclick="resetAllFilters()" class="text-emerald-400 hover:underline normal-case text-xs">Reset All Filters</button>
+                        <span class="flex items-center gap-4 normal-case">
+                            <button onclick="copyShareLink()" class="text-slate-400 hover:text-slate-200 text-xs" title="Copy a link that restores these filters"><i class="fa-solid fa-link mr-1"></i>Copy link</button>
+                            <button onclick="resetAllFilters()" class="text-brand-400 hover:underline text-xs">Reset All Filters</button>
+                        </span>
                     </div>
                     <div class="flex flex-wrap gap-2" id="lang-pills-container">
                         <!-- Language Pills populated dynamically -->
@@ -230,27 +199,30 @@
                 <!-- Secondary Feature Toggles -->
                 <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-4 items-center text-xs text-slate-300">
                     <label class="flex items-center space-x-2 cursor-pointer bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800 hover:border-slate-700 transition">
-                        <input type="checkbox" id="toggle-nocard" onchange="applyFilters()" class="accent-emerald-500 rounded">
+                        <input type="checkbox" id="toggle-nocard" onchange="applyFilters()" class="accent-brand-500 rounded">
                         <span class="font-medium text-emerald-400"><i class="fa-solid fa-credit-card-slash mr-1"></i> No Credit Card Required</span>
                     </label>
 
                     <label class="flex items-center space-x-2 cursor-pointer bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800 hover:border-slate-700 transition">
-                        <input type="checkbox" id="toggle-nosleep" onchange="applyFilters()" class="accent-emerald-500 rounded">
+                        <input type="checkbox" id="toggle-nosleep" onchange="applyFilters()" class="accent-brand-500 rounded">
                         <span class="font-medium"><i class="fa-solid fa-bolt mr-1 text-amber-400"></i> No Cold Start / Always Active</span>
                     </label>
 
                     <label class="flex items-center space-x-2 cursor-pointer bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800 hover:border-slate-700 transition">
-                        <input type="checkbox" id="toggle-database" onchange="applyFilters()" class="accent-emerald-500 rounded">
+                        <input type="checkbox" id="toggle-database" onchange="applyFilters()" class="accent-brand-500 rounded">
                         <span class="font-medium"><i class="fa-solid fa-database mr-1 text-cyan-400"></i> Free Database Included</span>
                     </label>
                 </div>
+                </div><!-- /filter-panel -->
             </div>
 
             <!-- Active Filters Counter -->
             <div class="flex items-center justify-between text-xs text-slate-400 px-1">
                 <span>Showing <strong id="results-count" class="text-white">0</strong> hosting providers</span>
-                <span id="active-tag-indicator" class="text-emerald-400 italic"></span>
+                <span id="active-tag-indicator" class="text-brand-400 italic"></span>
             </div>
+
+            <div id="active-chips" class="flex flex-wrap gap-2 px-1 -mt-2"></div>
 
             <!-- Hosting Cards Grid -->
             <div id="hosts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -302,13 +274,14 @@
                 <table class="w-full text-left text-xs text-slate-300">
                     <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider border-b border-slate-800 font-bold">
                         <tr>
-                            <th class="py-4 px-4 sticky left-0 bg-slate-950 z-10">Provider</th>
-                            <th class="py-4 px-4">Credit Card Req.?</th>
-                            <th class="py-4 px-4">Free RAM</th>
-                            <th class="py-4 px-4">Sleep / Inactivity</th>
+                            <th class="py-4 px-4 sticky left-0 bg-slate-950 z-10" aria-sort="none" data-sort-key="name"><button onclick="sortMatrix('name')" class="uppercase font-bold tracking-wider hover:text-white inline-flex items-center gap-1">Provider<i class="fa-solid fa-sort text-[9px] opacity-50"></i></button></th>
+                            <th class="py-4 px-4" aria-sort="none" data-sort-key="billing"><button onclick="sortMatrix('billing')" class="uppercase font-bold tracking-wider hover:text-white inline-flex items-center gap-1">Billing Risk<i class="fa-solid fa-sort text-[9px] opacity-50"></i></button></th>
+                            <th class="py-4 px-4" aria-sort="none" data-sort-key="ram"><button onclick="sortMatrix('ram')" class="uppercase font-bold tracking-wider hover:text-white inline-flex items-center gap-1">Free RAM<i class="fa-solid fa-sort text-[9px] opacity-50"></i></button></th>
+                            <th class="py-4 px-4" aria-sort="none" data-sort-key="wake"><button onclick="sortMatrix('wake')" class="uppercase font-bold tracking-wider hover:text-white inline-flex items-center gap-1">Sleep / Inactivity<i class="fa-solid fa-sort text-[9px] opacity-50"></i></button></th>
                             <th class="py-4 px-4">Free Database</th>
                             <th class="py-4 px-4">Supported Languages</th>
                             <th class="py-4 px-4">Docker Support</th>
+                            <th class="py-4 px-4">Data Verified</th>
                             <th class="py-4 px-4 text-center">Action</th>
                         </tr>
                     </thead>
@@ -339,7 +312,7 @@
 
                 <!-- Progress Bar -->
                 <div class="w-full bg-slate-950 rounded-full h-2 border border-slate-800 overflow-hidden">
-                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-2 rounded-full transition-all duration-300 w-1/4"></div>
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 h-2 rounded-full transition-all duration-300 w-1/4"></div>
                 </div>
 
                 <!-- Question Step Container -->
@@ -375,20 +348,55 @@
             <div class="space-y-2">
                 <span class="font-bold text-slate-300 uppercase tracking-wider">Site</span>
                 <ul class="space-y-1">
-                    <li><a href="/privacy" class="hover:text-emerald-400">Privacy Policy</a></li>
-                    <li><a href="/sitemap.xml" class="hover:text-emerald-400">Sitemap</a></li>
+                    <li><a href="/privacy" class="hover:text-brand-400">Privacy Policy</a></li>
+                    <li class="pt-1 text-slate-500">Free hosting by stack:</li>
+                    <li class="flex flex-wrap gap-x-3 gap-y-1">
+                        <a href="/free-python-hosting" class="hover:text-brand-400">Python</a>
+                        <a href="/free-nodejs-hosting" class="hover:text-brand-400">Node.js</a>
+                        <a href="/free-go-hosting" class="hover:text-brand-400">Go</a>
+                        <a href="/free-rust-hosting" class="hover:text-brand-400">Rust</a>
+                        <a href="/free-java-hosting" class="hover:text-brand-400">Java</a>
+                        <a href="/free-php-hosting" class="hover:text-brand-400">PHP</a>
+                        <a href="/free-ruby-hosting" class="hover:text-brand-400">Ruby</a>
+                        <a href="/free-dotnet-hosting" class="hover:text-brand-400">.NET</a>
+                        <a href="/free-docker-hosting" class="hover:text-brand-400">Docker</a>
+                        <a href="/free-static-hosting" class="hover:text-brand-400">Static</a>
+                    </li>
+                    <li><a href="/sitemap.xml" class="hover:text-brand-400">Sitemap</a></li>
                 </ul>
                 <p class="pt-2 text-slate-600">&copy; <span id="footer-year">2026</span> HostMatrix</p>
             </div>
         </div>
     </footer>
 
+    <!-- Compare tray -->
+    <div id="compare-tray" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-xl glass-panel border border-slate-700 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3">
+        <div id="compare-chips" class="flex flex-wrap gap-2 flex-1 min-w-0 text-xs"></div>
+        <button onclick="clearCompare()" class="text-xs text-slate-400 hover:text-slate-200 shrink-0">Clear</button>
+        <button id="compare-open-btn" onclick="openCompareModal()" class="px-4 py-2 rounded-xl btn-primary text-xs font-bold shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">Compare</button>
+    </div>
+
+    <!-- Compare modal -->
+    <div id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-title" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="glass-panel border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 id="compare-title" class="text-lg font-bold text-white">Compare hosts</h3>
+                <button onclick="closeCompareModal()" aria-label="Close comparison" class="text-slate-400 hover:text-white px-2"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="compare-body" class="overflow-auto p-4"></div>
+            <div class="p-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-500"><i class="fa-solid fa-circle text-emerald-400 text-[8px] mr-1"></i>Best value in each row</span>
+                <button onclick="copyShareLink()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold"><i class="fa-solid fa-link mr-1"></i>Copy comparison link</button>
+            </div>
+        </div>
+    </div>
+
     <div id="guide-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
         <div class="glass-panel border border-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             <!-- Modal Header -->
             <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
                 <div class="flex items-center space-x-3">
-                    <div id="modal-host-icon" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-xl text-emerald-400">
+                    <div id="modal-host-icon" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-xl text-brand-400">
                         <i class="fa-solid fa-cube"></i>
                     </div>
                     <div>
@@ -411,7 +419,7 @@
                 <button onclick="closeGuideModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold border border-slate-700">
                     Close Guide
                 </button>
-                <a id="modal-external-link" href="#" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center">
+                <a id="modal-external-link" href="#" target="_blank" class="px-4 py-2 btn-primary rounded-xl text-xs font-bold transition flex items-center">
                     Visit Official Site <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-[10px]"></i>
                 </a>
             </div>
@@ -463,6 +471,9 @@
                 features: ["Free SSL", "Native Git Integration", "Docker support", "Static Site Hosting"],
                 drawbacks: ["Free services sleep after 15m inactivity"],
                 url: "https://render.com",
+                sourceUrl: "https://render.com/pricing",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Any App to Render",
                     steps: [
@@ -491,6 +502,9 @@
                 features: ["No Credit Card Needed", "Persistent Disk Storage", "In-Browser Bash Terminal"],
                 drawbacks: ["Outbound web requests restricted to whitelist on free plan"],
                 url: "https://www.pythonanywhere.com",
+                sourceUrl: "https://www.pythonanywhere.com/pricing/",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Python Apps on PythonAnywhere",
                     steps: [
@@ -519,6 +533,9 @@
                 features: ["No Credit Card Required", "Global Edge Network", "Zero Cold Start Delays", "Custom Domains"],
                 drawbacks: ["Serverless execution limits (10-15s timeout per request)"],
                 url: "https://vercel.com",
+                sourceUrl: "https://vercel.com/pricing",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Microservices on Vercel",
                     steps: [
@@ -546,6 +563,9 @@
                 features: ["Native Dockerfile Builder", "Global Edge Network", "Custom Domain Support"],
                 drawbacks: ["Single app service limit on free plan"],
                 url: "https://www.koyeb.com",
+                sourceUrl: "https://www.koyeb.com/pricing",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Docker Containers on Koyeb",
                     steps: [
@@ -574,6 +594,9 @@
                 features: ["No Credit Card Needed", "Unlimited Bandwidth", "Free Edge SQLite (D1)", "Custom Domains"],
                 drawbacks: ["Full server frameworks require serverless adaptation"],
                 url: "https://pages.cloudflare.com",
+                sourceUrl: "https://developers.cloudflare.com/pages/platform/limits/",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Hosting Static Web & Workers on Cloudflare",
                     steps: [
@@ -601,6 +624,9 @@
                 features: ["No Credit Card Required", "Form Handling & Auth", "Deploy Previews"],
                 drawbacks: ["100 GB/month bandwidth limit on free plan"],
                 url: "https://www.netlify.com",
+                sourceUrl: "https://www.netlify.com/pricing/",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Frontend and Functions on Netlify",
                     steps: [
@@ -628,6 +654,9 @@
                 features: ["Persistent Storage Volume support", "Docker container freedom", "Global regions"],
                 drawbacks: ["Credit card required for account verification", "Low memory on free allowance"],
                 url: "https://fly.io",
+                sourceUrl: "https://fly.io/docs/about/pricing/",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying via Fly.io CLI",
                     steps: [
@@ -655,6 +684,9 @@
                 features: ["No Credit Card Needed", "Pure Rust Infrastructure as Code", "Auto-provisioned Postgres"],
                 drawbacks: ["Strictly for Rust backend projects"],
                 url: "https://www.shuttle.rs",
+                sourceUrl: "https://www.shuttle.rs/pricing",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Rust Backends with Shuttle",
                     steps: [
@@ -682,6 +714,9 @@
                 features: ["No Credit Card Required", "Free MySQL Databases", "cPanel Access", "No Forced Ads"],
                 drawbacks: ["PHP execution memory limits", "No SSH access"],
                 url: "https://www.infinityfree.com",
+                sourceUrl: "https://www.infinityfree.com/",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Hosting PHP Apps on InfinityFree",
                     steps: [
@@ -709,6 +744,9 @@
                 features: ["16GB RAM Free Allowance", "No Credit Card Required", "Git integration"],
                 drawbacks: ["Apps render inside Hugging Face space layout"],
                 url: "https://huggingface.co/spaces",
+                sourceUrl: "https://huggingface.co/pricing",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Deploying Apps to Hugging Face Spaces",
                     steps: [
@@ -736,6 +774,9 @@
                 features: ["No Credit Card Needed", "Built into GitHub workflows", "Custom domain support"],
                 drawbacks: ["Static sites only (no server runtime)"],
                 url: "https://pages.github.com",
+                sourceUrl: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Publishing Static Sites with GitHub Pages",
                     steps: [
@@ -763,6 +804,9 @@
                 features: ["Full Root SSH VPS access", "24GB RAM Allowance", "Persistent Storage"],
                 drawbacks: ["Requires credit card for identity check during registration"],
                 url: "https://www.oracle.com/cloud/free/",
+                sourceUrl: "https://www.oracle.com/cloud/free/",
+                verifiedAt: null, // ISO date (YYYY-MM-DD) of last manual check against sourceUrl
+                limits: { bandwidth: null, buildMinutes: null, storage: null }, // fill from sourceUrl, e.g. "100 GB/mo"
                 guide: {
                     title: "Setting up Always-Free Oracle Compute VPS",
                     steps: [
@@ -788,12 +832,302 @@
 
         window.onload = function() {
             renderLanguagePills();
-            applyFilters();
+            renderPresets();
+            restoreStateFromUrl(true);
             renderMatrixTable(HOSTS_DATABASE);
             initQuizWizard();
             document.getElementById('footer-year').innerText = new Date().getFullYear();
             initAds('explore');
         };
+
+        // ---- Trust layer: data freshness + report-outdated link ----
+        const STALE_AFTER_DAYS = 90;
+        const REPO_ISSUES_URL = "https://github.com/hrittwik/hostmatrix_free_deployment_host_finder/issues/new";
+
+        function freshness(host) {
+            if (!host.verifiedAt) return { state: 'unverified', days: null };
+            const days = Math.floor((Date.now() - new Date(host.verifiedAt + 'T00:00:00Z').getTime()) / 86400000);
+            return { state: days > STALE_AFTER_DAYS ? 'stale' : 'fresh', days };
+        }
+
+        function formatVerified(host) {
+            return new Date(host.verifiedAt + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        }
+
+        function freshnessBadge(host) {
+            const f = freshness(host);
+            const styles = {
+                fresh: ['text-emerald-400', 'fa-circle-check', `Verified ${formatVerified(host)}`],
+                stale: ['text-amber-400', 'fa-triangle-exclamation', `Verified ${formatVerified(host)} · may be outdated`],
+                unverified: ['text-slate-500', 'fa-circle-question', 'Not yet verified']
+            }[f.state];
+            const label = `<i class="fa-solid ${styles[1]} mr-1"></i>${styles[2]}`;
+            const text = host.sourceUrl
+                ? `<a href="${host.sourceUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline" title="Open the official source for these limits">${label}</a>`
+                : label;
+            return `<span class="${styles[0]} inline-flex items-center">${text}</span>`;
+        }
+
+        function reportIssueUrl(host) {
+            const title = `Outdated info: ${host.name}`;
+            const body = `**Host:** ${host.name} (\`${host.id}\`)\n**Last verified:** ${host.verifiedAt || 'never'}\n**Official source:** ${host.sourceUrl || host.url}\n\n**What is wrong?**\n\n**Correct value / link to proof:**\n`;
+            return `${REPO_ISSUES_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=data`;
+        }
+
+        // ---- P2: URL state + compare ----
+        const VIEWS = ['explore', 'matrix', 'quiz'];
+        const SORTS = ['recommended', 'nocard', 'ram-high', 'name'];
+        const MAX_COMPARE = 3;
+        let currentView = 'explore';
+        let compareIds = [];
+        let restoringUrl = false;
+
+        function syncUrl(push) {
+            if (restoringUrl) return;
+            const q = new URLSearchParams();
+            const search = document.getElementById('search-input').value.trim();
+            const sort = document.getElementById('sort-select').value;
+            if (selectedLang !== 'all') q.set('lang', selectedLang);
+            if (search) q.set('q', search);
+            if (document.getElementById('toggle-nocard').checked) q.set('nocard', '1');
+            if (document.getElementById('toggle-nosleep').checked) q.set('nosleep', '1');
+            if (document.getElementById('toggle-database').checked) q.set('db', '1');
+            if (sort !== 'recommended') q.set('sort', sort);
+            if (compareIds.length) q.set('compare', compareIds.join(','));
+            const qs = q.toString().replace(/%2C/g, ',');
+            const hash = (currentView === 'explore' && !qs) ? '' : '#' + currentView + (qs ? '?' + qs : '');
+            const url = location.pathname + location.search + hash;
+            if (url === location.pathname + location.search + location.hash) return;
+            try { history[push ? 'pushState' : 'replaceState'](null, '', url); } catch (e) { /* sandboxed/file:// */ }
+        }
+
+        function restoreStateFromUrl(initial) {
+            restoringUrl = true;
+            try {
+                const raw = location.hash.replace(/^#/, '');
+                const [viewPart, qs = ''] = raw.split('?');
+                const q = new URLSearchParams(qs);
+                const view = VIEWS.includes(viewPart) ? viewPart : 'explore';
+                const lang = q.get('lang');
+                selectedLang = CATEGORIES.some(c => c.id === lang) ? lang : 'all';
+                document.getElementById('search-input').value = (q.get('q') || '').slice(0, 100);
+                document.getElementById('toggle-nocard').checked = q.get('nocard') === '1';
+                document.getElementById('toggle-nosleep').checked = q.get('nosleep') === '1';
+                document.getElementById('toggle-database').checked = q.get('db') === '1';
+                document.getElementById('sort-select').value = SORTS.includes(q.get('sort')) ? q.get('sort') : 'recommended';
+                compareIds = (q.get('compare') || '').split(',')
+                    .filter((id, i, a) => HOSTS_DATABASE.some(h => h.id === id) && a.indexOf(id) === i)
+                    .slice(0, MAX_COMPARE);
+                setLanguageCategory(selectedLang); // also calls applyFilters (sync suppressed)
+                if (!initial || view !== 'explore') switchView(view, true);
+                updateCompareUI();
+            } finally {
+                restoringUrl = false;
+            }
+        }
+        window.addEventListener('popstate', () => restoreStateFromUrl(false));
+
+        function copyShareLink() {
+            syncUrl();
+            copyToClipboard(location.href, 'Link copied!');
+        }
+
+        function toggleCompare(id) {
+            const i = compareIds.indexOf(id);
+            if (i >= 0) compareIds.splice(i, 1);
+            else if (compareIds.length >= MAX_COMPARE) { showToast(`You can compare up to ${MAX_COMPARE} hosts`); return; }
+            else { compareIds.push(id); trackEvent('compare_add', { host_id: id }); }
+            updateCompareUI();
+            syncUrl();
+        }
+
+        function clearCompare() {
+            compareIds = [];
+            updateCompareUI();
+            syncUrl();
+        }
+
+        function updateCompareUI() {
+            document.querySelectorAll('[data-compare-btn]').forEach(btn => {
+                const on = compareIds.includes(btn.dataset.compareBtn);
+                btn.setAttribute('aria-pressed', on);
+                btn.title = on ? 'Remove from comparison' : 'Add to comparison';
+                btn.classList.toggle('bg-brand-500/20', on);
+                btn.classList.toggle('border-brand-500', on);
+                btn.classList.toggle('text-brand-300', on);
+                btn.classList.toggle('bg-slate-900', !on);
+                btn.classList.toggle('border-slate-700', !on);
+                btn.classList.toggle('text-slate-300', !on);
+            });
+            const tray = document.getElementById('compare-tray');
+            tray.classList.toggle('hidden', compareIds.length === 0);
+            document.body.style.paddingBottom = compareIds.length ? '5rem' : '';
+            document.getElementById('compare-chips').innerHTML = compareIds.map(id => {
+                const h = HOSTS_DATABASE.find(x => x.id === id);
+                return `<span class="inline-flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-slate-200"><i class="${h.logo}"></i>${h.name}<button onclick="toggleCompare('${id}')" aria-label="Remove ${h.name}" class="text-slate-500 hover:text-white"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>`;
+            }).join('') + (compareIds.length < 2 ? '<span class="text-slate-500 self-center">Add at least 2 to compare</span>' : '');
+            document.getElementById('compare-open-btn').disabled = compareIds.length < 2;
+        }
+
+        function openCompareModal() {
+            const hosts = compareIds.map(id => HOSTS_DATABASE.find(h => h.id === id));
+            if (hosts.length < 2) return;
+            const best = (fn, pick) => { const v = hosts.map(fn); const t = pick(...v); return v.map(x => x === t); };
+            const rows = [
+                { label: 'Credit card', cells: h => h.cardRequired ? 'Required for setup' : 'Not required', best: best(h => h.cardRequired ? 1 : 0, Math.min) },
+                { label: 'Free memory', cells: h => h.ram, best: best(h => h.ramValue, Math.max) },
+                { label: 'Cold start', cells: h => h.coldStartSec === 0 ? 'None' : h.coldStartSec + 's', best: best(h => h.coldStartSec, Math.min) },
+                { label: 'Sleep / inactivity', cells: h => h.sleep },
+                { label: 'Free database', cells: h => h.database },
+                { label: 'Docker', cells: h => h.docker ? 'Supported' : 'Native only', best: best(h => h.docker ? 1 : 0, Math.max) },
+                { label: 'Languages', cells: h => h.languages.join(', ') },
+                { label: 'Watch out for', cells: h => (h.drawbacks || []).join('; ') || '—' },
+                ...[['bandwidth', 'Bandwidth'], ['buildMinutes', 'Build minutes'], ['storage', 'Storage']]
+                    .filter(([k]) => hosts.some(h => h.limits && h.limits[k]))
+                    .map(([k, label]) => ({ label, cells: h => (h.limits && h.limits[k]) || 'Not listed' })),
+                { label: 'Billing', html: h => billingBadge(h) },
+                { label: 'Data verified', html: h => freshnessBadge(h) }
+            ];
+            const th = h => `<th class="p-3 text-left align-bottom"><div class="flex items-center gap-2 text-white font-bold text-sm"><i class="${h.logo}"></i>${h.name}</div></th>`;
+            const hasBest = (r) => r.best && new Set(r.best).size > 1;
+            document.getElementById('compare-body').innerHTML = `
+                <table class="w-full text-xs text-slate-300 border-collapse">
+                    <thead><tr><th class="p-3 w-32"></th>${hosts.map(th).join('')}</tr></thead>
+                    <tbody class="divide-y divide-slate-800/60">
+                        ${rows.map(r => `<tr><th scope="row" class="p-3 text-left text-slate-500 uppercase text-[10px] tracking-wider align-top">${r.label}</th>${hosts.map((h, i) => {
+                            const win = hasBest(r) && r.best[i];
+                            return `<td class="p-3 align-top ${win ? 'text-emerald-300 font-semibold' : ''}">${win ? '<i class="fa-solid fa-circle text-emerald-400 text-[7px] mr-1.5 align-middle"></i>' : ''}${r.html ? r.html(h) : r.cells(h)}</td>`;
+                        }).join('')}</tr>`).join('')}
+                        <tr><th></th>${hosts.map(h => `<td class="p-3"><a href="${hostLink(h)}" target="_blank" rel="${hostLinkRel(h)}" onclick="trackEvent('host_click', { host_id: '${h.id}', location: 'compare' })" class="inline-block px-3 py-1.5 rounded-lg btn-primary font-bold">Visit</a></td>`).join('')}</tr>
+                    </tbody>
+                </table>`;
+            document.getElementById('compare-modal').classList.remove('hidden');
+            trackEvent('compare_open', { count: hosts.length });
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compare-modal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            closeCompareModal();
+            if (typeof closeGuideModal === 'function') closeGuideModal();
+        });
+
+        // ---- P3: derived status helpers, active chips, drawer, matrix sort ----
+        // Billing risk is derived from cardRequired: with no card on file a host cannot charge you.
+        function billingRisk(host) {
+            return host.cardRequired
+                ? { level: 'check', label: 'Card on file', icon: 'fa-credit-card', color: 'amber', detail: 'A card is required, so usage past the free limits may be billed. Set a budget alert.' }
+                : { level: 'none', label: "Can't bill you", icon: 'fa-shield-check', color: 'emerald', detail: 'No card is needed, so there is nothing to charge.' };
+        }
+
+        function billingBadge(host) {
+            const b = billingRisk(host);
+            return `<span title="${b.detail}" class="inline-flex items-center whitespace-nowrap text-[10px] text-${b.color}-400 font-semibold bg-${b.color}-500/10 px-2 py-0.5 rounded border border-${b.color}-500/20"><i class="fa-solid ${b.icon} mr-1"></i>${b.label}</span>`;
+        }
+
+        function wakeStatus(host) {
+            const t = host.coldStartSec;
+            if (t === 0) return { color: 'emerald', text: 'Always on' };
+            if (t <= 5) return { color: 'emerald', text: `${t}s wake-up` };
+            if (t <= 30) return { color: 'amber', text: `${t}s wake-up` };
+            return { color: 'red', text: `${t}s wake-up` };
+        }
+
+        function toggleFilterPanel(force) {
+            const panel = document.getElementById('filter-panel');
+            const open = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !open);
+            document.getElementById('filter-toggle').setAttribute('aria-expanded', open);
+            document.getElementById('filter-chevron').classList.toggle('rotate-180', open);
+        }
+
+        function activeFilterList() {
+            const list = [];
+            const q = document.getElementById('search-input').value.trim();
+            if (q) list.push({ key: 'q', label: `Search: "${q}"` });
+            if (selectedLang !== 'all') list.push({ key: 'lang', label: CATEGORIES.find(c => c.id === selectedLang).label });
+            if (document.getElementById('toggle-nocard').checked) list.push({ key: 'nocard', label: 'No credit card' });
+            if (document.getElementById('toggle-nosleep').checked) list.push({ key: 'nosleep', label: 'Always active' });
+            if (document.getElementById('toggle-database').checked) list.push({ key: 'db', label: 'Free database' });
+            return list;
+        }
+
+        function removeFilter(key) {
+            if (key === 'q') document.getElementById('search-input').value = '';
+            else if (key === 'nocard') document.getElementById('toggle-nocard').checked = false;
+            else if (key === 'nosleep') document.getElementById('toggle-nosleep').checked = false;
+            else if (key === 'db') document.getElementById('toggle-database').checked = false;
+            if (key === 'lang') setLanguageCategory('all'); else applyFilters();
+        }
+
+        function updateActiveChips() {
+            const list = activeFilterList();
+            document.getElementById('active-chips').innerHTML = list.map(f =>
+                `<button onclick="removeFilter('${f.key}')" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 hover:bg-brand-500/20" aria-label="Remove filter: ${escapeHtml(f.label)}">${escapeHtml(f.label)} <i class="fa-solid fa-xmark text-[10px]"></i></button>`
+            ).join('');
+            const n = list.length;
+            document.getElementById('filter-count').textContent = n ? `(${n} active)` : '';
+        }
+
+        let matrixSort = { key: null, dir: 1 };
+        const MATRIX_SORTERS = {
+            name: h => h.name.toLowerCase(),
+            billing: h => h.cardRequired ? 1 : 0,
+            ram: h => -h.ramValue,
+            wake: h => h.coldStartSec
+        };
+        function sortMatrix(key) {
+            matrixSort = { key, dir: matrixSort.key === key ? -matrixSort.dir : 1 };
+            renderMatrixTable(HOSTS_DATABASE);
+        }
+        // A host counts as having a bundled free database only if it names a real DB product
+        // (not "external database required", plain disk storage, blobs, or "install your own").
+        function hasBundledDb(h) {
+            const d = (h.database || '').toLowerCase();
+            return !d.includes('external') && /postgres|mysql|sqlite|\bd1\b|\bkv\b|mongo|redis/.test(d);
+        }
+
+        // ---- P4: presets + contextual highlight badges ----
+        const PRESETS = [
+            { id: 'bot', label: 'Discord / Telegram bot', icon: 'fa-robot', apply: { nosleep: true } },
+            { id: 'api', label: 'REST API + database', icon: 'fa-server', apply: { db: true } },
+            { id: 'static', label: 'Portfolio / static site', icon: 'fa-file-code', apply: { lang: 'Static' } },
+            { id: 'next', label: 'Next.js app', icon: 'fa-bolt', apply: { lang: 'Node.js', q: 'Next.js' } },
+            { id: 'docker', label: 'Docker container', icon: 'fa-docker fa-brands', apply: { lang: 'Docker' } },
+            { id: 'safe', label: 'Zero billing risk', icon: 'fa-shield-halved', apply: { nocard: true } }
+        ];
+
+        function renderPresets() {
+            document.getElementById('preset-container').innerHTML = PRESETS.map(pr =>
+                `<button onclick="applyPreset('${pr.id}')" class="px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-300 hover:border-brand-500/60 hover:text-brand-300 transition"><i class="${pr.icon.includes('fa-') && pr.icon.includes(' ') ? pr.icon : 'fa-solid ' + pr.icon} mr-1.5 text-slate-500"></i>${pr.label}</button>`
+            ).join('');
+        }
+
+        function applyPreset(id) {
+            const pr = PRESETS.find(x => x.id === id);
+            if (!pr) return;
+            const a = pr.apply;
+            document.getElementById('search-input').value = a.q || '';
+            document.getElementById('toggle-nocard').checked = !!a.nocard;
+            document.getElementById('toggle-nosleep').checked = !!a.nosleep;
+            document.getElementById('toggle-database').checked = !!a.db;
+            document.getElementById('sort-select').value = 'recommended';
+            trackEvent('preset_apply', { preset: id });
+            setLanguageCategory(a.lang || 'all');
+        }
+
+        // One honest, data-derived highlight per card (replaces the old static "Top Recommendation").
+        function highlightBadge(host) {
+            const maxRam = Math.max(...HOSTS_DATABASE.map(h => h.ramValue));
+            let text = null;
+            if (host.ramValue === maxRam) text = 'Most memory';
+            else if (host.coldStartSec === 0 && !host.cardRequired) text = 'Always on · no card';
+            if (!text) return '';
+            return `<span class="absolute -top-3 right-4 bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-onaccent text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow">${text}</span>`;
+        }
 
         function trackEvent(name, params) {
             if (typeof gtag === 'function') gtag('event', name, params || {});
@@ -833,20 +1167,21 @@
             searchTrackTimer = setTimeout(() => trackEvent('search', { search_term: term }), 1200);
         }
 
-        function switchView(viewId) {
+        function switchView(viewId, fromUrl) {
             document.querySelectorAll('.view-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-emerald-400', 'bg-slate-800', 'border', 'border-slate-700');
+                btn.classList.remove('text-brand-400', 'bg-slate-800', 'border', 'border-slate-700');
                 btn.classList.add('text-slate-400');
             });
 
             document.getElementById(`view-${viewId}`).classList.remove('hidden');
             const activeNav = document.getElementById(`nav-${viewId}`);
             if (activeNav) {
-                activeNav.classList.add('text-emerald-400', 'bg-slate-800', 'border', 'border-slate-700');
+                activeNav.classList.add('text-brand-400', 'bg-slate-800', 'border', 'border-slate-700');
                 activeNav.classList.remove('text-slate-400');
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            currentView = viewId;
+            if (!fromUrl) { syncUrl(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
             initAds(viewId);
             trackEvent('view_change', { view_name: viewId });
         }
@@ -858,7 +1193,7 @@
         function renderLanguagePills() {
             const container = document.getElementById('lang-pills-container');
             container.innerHTML = CATEGORIES.map(cat => `
-                <button onclick="setLanguageCategory('${cat.id}')" id="lang-pill-${cat.id}" class="lang-pill px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center transition ${cat.id === selectedLang ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
+                <button onclick="setLanguageCategory('${cat.id}')" id="lang-pill-${cat.id}" class="lang-pill px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center transition ${cat.id === selectedLang ? 'bg-brand-500/20 border-brand-500 text-brand-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
                     <i class="${cat.icon} mr-1.5 text-xs"></i> ${cat.label}
                 </button>
             `).join('');
@@ -867,12 +1202,12 @@
         function setLanguageCategory(langId) {
             selectedLang = langId;
             document.querySelectorAll('.lang-pill').forEach(btn => {
-                btn.classList.remove('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300');
+                btn.classList.remove('bg-brand-500/20', 'border-brand-500', 'text-brand-300');
                 btn.classList.add('bg-slate-950', 'border-slate-800', 'text-slate-400');
             });
             const activePill = document.getElementById(`lang-pill-${langId}`);
             if (activePill) {
-                activePill.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300');
+                activePill.classList.add('bg-brand-500/20', 'border-brand-500', 'text-brand-300');
                 activePill.classList.remove('bg-slate-950', 'border-slate-800', 'text-slate-400');
             }
             applyFilters();
@@ -909,7 +1244,7 @@
                 // Feature Checkboxes
                 const matchNoCard = !noCardOnly || !host.cardRequired;
                 const matchNoSleep = !noSleepOnly || host.coldStartSec === 0;
-                const matchDB = !dbOnly || (host.database && !host.database.toLowerCase().includes('external'));
+                const matchDB = !dbOnly || hasBundledDb(host);
 
                 return matchLang && matchSearch && matchNoCard && matchNoSleep && matchDB;
             });
@@ -929,6 +1264,8 @@
             document.getElementById('results-count').innerText = filtered.length;
             renderCardsGrid(filtered);
             trackSearch(searchQuery);
+            updateActiveChips();
+            syncUrl();
         }
 
         function renderCardsGrid(hosts) {
@@ -940,7 +1277,7 @@
                         <i class="fa-solid fa-filter-circle-xmark text-4xl text-slate-600"></i>
                         <h3 class="text-lg font-bold text-slate-300">No matching hosts found</h3>
                         <p class="text-xs text-slate-500">Try unchecking 'No Credit Card Required' or clearing search filters.</p>
-                        <button onclick="resetAllFilters()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition">
+                        <button onclick="resetAllFilters()" class="px-4 py-2 btn-primary font-bold rounded-xl text-xs transition">
                             Reset All Filters
                         </button>
                     </div>
@@ -950,11 +1287,7 @@
 
             grid.innerHTML = hosts.map(host => `
                 <div class="glass-panel border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-700 transition shadow-xl relative group">
-                    ${host.recommended ? `
-                        <span class="absolute -top-3 right-4 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow">
-                            Top Recommendation
-                        </span>
-                    ` : ''}
+                    ${highlightBadge(host)}
 
                     <div>
                         <!-- Host Title Header -->
@@ -966,16 +1299,7 @@
                                 <h3 class="text-lg font-bold text-white flex items-center gap-2">
                                     ${host.name}
                                 </h3>
-                                <!-- Credit Card Status Badge -->
-                                ${!host.cardRequired ? `
-                                    <span class="inline-flex items-center text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                                        <i class="fa-solid fa-shield-check mr-1"></i> No Card Required
-                                    </span>
-                                ` : `
-                                    <span class="inline-flex items-center text-[10px] text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                                        <i class="fa-solid fa-credit-card mr-1"></i> Card Req. for Setup
-                                    </span>
-                                `}
+                                ${billingBadge(host)}
                             </div>
                         </div>
 
@@ -988,8 +1312,8 @@
                                 <span class="font-semibold text-slate-200">${host.ram}</span>
                             </div>
                             <div class="bg-slate-950/80 p-2 rounded-lg border border-slate-800">
-                                <span class="text-slate-500 block text-[9px] uppercase font-bold">Inactivity / Cold Start</span>
-                                <span class="font-semibold text-slate-200">${host.coldStartSec === 0 ? 'No Cold Start' : host.coldStartSec + 's wakeup'}</span>
+                                <span class="text-slate-500 block text-[9px] uppercase font-bold">Wake-up</span>
+                                <span class="font-semibold text-slate-200 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-${wakeStatus(host).color}-400"></span>${wakeStatus(host).text}</span>
                             </div>
                         </div>
 
@@ -997,46 +1321,61 @@
                         <div class="mb-4 space-y-1">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Supported Languages:</span>
                             <div class="flex flex-wrap gap-1">
-                                ${host.languages.map(l => `<span class="bg-slate-900 text-slate-300 text-[10px] px-2 py-0.5 rounded border border-slate-800">${l}</span>`).join('')}
+                                ${host.languages.slice(0, 4).map(l => `<span class="bg-slate-900 text-slate-300 text-[10px] px-2 py-0.5 rounded border border-slate-800">${l}</span>`).join('')}${host.languages.length > 4 ? `<span title="${host.languages.slice(4).join(', ')}" class="text-[10px] text-slate-500 px-1 py-0.5">+${host.languages.length - 4} more</span>` : ''}
                             </div>
                         </div>
 
                         <!-- Key Features Highlights -->
                         <ul class="text-xs space-y-1.5 text-slate-300 mb-6">
-                            ${host.features.map(f => `
+                            ${host.features.slice(0, 3).map(f => `
                                 <li class="flex items-center">
                                     <i class="fa-solid fa-check text-emerald-400 mr-2 text-[10px]"></i> ${f}
                                 </li>
                             `).join('')}
+                            ${host.features.length > 3 ? `<li class="text-[11px] text-slate-500 pl-5">+${host.features.length - 3} more in the guide</li>` : ''}
                         </ul>
+                    </div>
+
+                    <!-- Data freshness -->
+                    <div class="flex items-center justify-between text-[10px] mb-2">
+                        ${freshnessBadge(host)}
+                        <a href="${reportIssueUrl(host)}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-300" title="Report outdated or incorrect info"><i class="fa-regular fa-flag mr-1"></i>Report</a>
                     </div>
 
                     <!-- Bottom CTA Buttons -->
                     <div class="pt-4 border-t border-slate-800 flex items-center gap-2">
+                        <button data-compare-btn="${host.id}" onclick="toggleCompare('${host.id}')" aria-pressed="false" title="Add to comparison" class="py-2 px-3 rounded-xl border text-xs font-semibold transition bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-code-compare"></i></button>
                         <button onclick="openGuideModal('${host.id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center justify-center">
-                            <i class="fa-solid fa-book-open mr-1.5 text-emerald-400"></i> Setup Guide
+                            <i class="fa-solid fa-book-open mr-1.5 text-brand-400"></i> Setup Guide
                         </button>
-                        <a href="${hostLink(host)}" target="_blank" rel="${hostLinkRel(host)}" onclick="trackEvent('host_click', { host_id: '${host.id}', location: 'card' })" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center">
+                        <a href="${hostLink(host)}" target="_blank" rel="${hostLinkRel(host)}" onclick="trackEvent('host_click', { host_id: '${host.id}', location: 'card' })" class="py-2 px-3 rounded-xl btn-primary text-xs font-bold transition flex items-center">
                             Visit <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
                         </a>
                     </div>
                 </div>
             `).join('');
+            updateCompareUI();
         }
 
         function renderMatrixTable(hosts) {
             const tbody = document.getElementById('matrix-tbody');
+            if (matrixSort.key) {
+                const f = MATRIX_SORTERS[matrixSort.key];
+                hosts = [...hosts].sort((a, b) => (f(a) > f(b) ? 1 : f(a) < f(b) ? -1 : 0) * matrixSort.dir);
+            }
+            document.querySelectorAll('[data-sort-key]').forEach(th => {
+                const on = th.dataset.sortKey === matrixSort.key;
+                th.setAttribute('aria-sort', on ? (matrixSort.dir === 1 ? 'ascending' : 'descending') : 'none');
+                th.querySelector('i').className = 'fa-solid text-[9px] ' + (on ? (matrixSort.dir === 1 ? 'fa-sort-up text-brand-400' : 'fa-sort-down text-brand-400') : 'fa-sort opacity-50');
+            });
             tbody.innerHTML = hosts.map(host => `
                 <tr class="hover:bg-slate-800/40 transition">
-                    <td class="py-3 px-4 font-bold text-white sticky left-0 bg-slate-950 flex items-center space-x-2 border-r border-slate-800">
-                        <i class="${host.logo}"></i>
-                        <span>${host.name}</span>
-                    </td>
+                    <td class="py-3 px-4 font-bold text-white sticky left-0 bg-slate-950 border-r border-slate-800"><div class="flex items-center gap-2"><i class="${host.logo}"></i><span>${host.name}</span></div></td>
                     <td class="py-3 px-4">
-                        ${!host.cardRequired ? '<span class="text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i> No Card</span>' : '<span class="text-amber-400"><i class="fa-solid fa-credit-card mr-1"></i> Required</span>'}
+                        ${billingBadge(host)}
                     </td>
-                    <td class="py-3 px-4 font-mono text-emerald-300">${host.ram}</td>
-                    <td class="py-3 px-4 text-xs">${host.sleep}</td>
+                    <td class="py-3 px-4 font-mono text-brand-300">${host.ram}</td>
+                    <td class="py-3 px-4 text-xs"><span class="inline-block w-1.5 h-1.5 rounded-full bg-${wakeStatus(host).color}-400 mr-1.5"></span>${host.sleep}</td>
                     <td class="py-3 px-4 text-xs text-slate-300">${host.database}</td>
                     <td class="py-3 px-4 text-xs">
                         <div class="flex flex-wrap gap-1 max-w-xs">
@@ -1047,6 +1386,7 @@
                     <td class="py-3 px-4 text-xs">
                         ${host.docker ? '<i class="fa-solid fa-check text-emerald-400"></i> Supported' : '<i class="fa-solid fa-xmark text-slate-600"></i> Native only'}
                     </td>
+                    <td class="py-3 px-4 text-[11px] whitespace-nowrap">${freshnessBadge(host)}</td>
                     <td class="py-3 px-4 text-center">
                         <button onclick="openGuideModal('${host.id}')" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-200">
                             Guide
@@ -1072,17 +1412,33 @@
             modalBody.innerHTML = `
                 <div class="space-y-4">
                     <p class="text-xs text-slate-400">${host.tagline}</p>
+                    <div class="flex items-center justify-between text-[11px] rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">
+                        ${freshnessBadge(host)}
+                        <a href="${reportIssueUrl(host)}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-300"><i class="fa-regular fa-flag mr-1"></i>Report outdated info</a>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-lg border border-slate-800 bg-slate-950/50 p-3 space-y-1.5">
+                            <div class="text-[10px] uppercase font-bold text-slate-500">What you get</div>
+                            ${host.features.map(f => `<div><i class="fa-solid fa-check text-emerald-400 mr-2 text-[10px]"></i>${f}</div>`).join('')}
+                            <div class="pt-1 text-slate-400">${host.languages.join(' · ')}</div>
+                        </div>
+                        <div class="rounded-lg border border-slate-800 bg-slate-950/50 p-3 space-y-1.5">
+                            <div class="text-[10px] uppercase font-bold text-slate-500">Watch out for</div>
+                            ${(host.drawbacks || []).map(d => `<div><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-2 text-[10px]"></i>${d}</div>`).join('') || '<div class="text-slate-500">Nothing listed</div>'}
+                            <div class="pt-1">${billingBadge(host)}</div>
+                        </div>
+                    </div>
                     <div class="space-y-4">
                         ${host.guide.steps.map((step, idx) => `
                             <div class="flex items-start space-x-3">
-                                <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                                <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                                     ${idx + 1}
                                 </div>
                                 <div class="space-y-2 flex-grow">
                                     <p class="text-slate-200 text-xs sm:text-sm font-medium">${step.text}</p>
                                     ${step.code ? `
                                         <div class="relative group">
-                                            <pre class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-emerald-300 overflow-x-auto"><code>${escapeHtml(step.code)}</code></pre>
+                                            <pre class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-brand-300 overflow-x-auto"><code>${escapeHtml(step.code)}</code></pre>
                                             <button onclick="copyToClipboard(\`${escapeJsString(step.code)}\`)" class="absolute top-2 right-2 px-2 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded text-[10px] text-slate-300">
                                                 <i class="fa-regular fa-copy mr-1"></i> Copy
                                             </button>
@@ -1161,9 +1517,9 @@
                     <h3 class="text-lg font-bold text-white">${step.question}</h3>
                     <div class="space-y-2">
                         ${step.options.map(opt => `
-                            <button onclick="answerQuizStep('${step.id}', '${opt.value}')" class="w-full text-left p-4 rounded-2xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/60 hover:border-emerald-500 transition flex items-center justify-between group">
+                            <button onclick="answerQuizStep('${step.id}', '${opt.value}')" class="w-full text-left p-4 rounded-2xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/60 hover:border-brand-500 transition flex items-center justify-between group">
                                 <span class="text-sm text-slate-200 font-medium group-hover:text-white">${opt.label}</span>
-                                <i class="fa-solid fa-chevron-right text-xs text-slate-600 group-hover:text-emerald-400"></i>
+                                <i class="fa-solid fa-chevron-right text-xs text-slate-600 group-hover:text-brand-400"></i>
                             </button>
                         `).join('')}
                     </div>
@@ -1181,67 +1537,134 @@
             }
         }
 
+        const QUIZ_LANG_GROUPS = {
+            'Python': ['Python'],
+            'Node.js': ['Node.js'],
+            'Go': ['Go', 'Rust'],
+            'Java': ['Java', 'PHP', 'Ruby', '.NET'],
+            'Docker': ['Docker'],
+            'Static': ['Static']
+        };
+
+
+        // Hard requirements filter hosts out; soft preferences score the rest and generate the explanation.
+        function scoreHostForQuiz(h, a) {
+            const group = QUIZ_LANG_GROUPS[a.lang] || [];
+            const native = h.languages.some(l => group.includes(l)) || (a.lang === 'Docker' && h.docker);
+            const viaDocker = !native && h.docker && a.lang !== 'Static';
+            if (!native && !viaDocker) return null;
+            if (a.nocard === 'strict' && h.cardRequired) return null;
+
+            let score = 50, ideal = 50;
+            const why = [], caveats = [];
+
+            ideal += 20;
+            if (native) { score += 20; why.push(a.lang === 'Docker' ? 'Runs Docker containers' : `Supports ${group.filter(l => h.languages.includes(l)).join(' / ')} natively`); }
+            else caveats.push('Needs a Dockerfile for your stack (no native runtime)');
+
+            if (a.nocard === 'strict') why.push('No credit card needed');
+            else { ideal += 5; if (!h.cardRequired) { score += 5; why.push('No credit card needed'); } else caveats.push('Needs a card on file, so it can bill past free limits'); }
+
+            if (a.db === 'yes') {
+                ideal += 15;
+                if (hasBundledDb(h)) { score += 15; why.push(`Free database: ${h.database}`); }
+                else { score -= 10; caveats.push('No bundled database, so bring your own'); }
+            }
+
+            if (a.coldStart === 'nosleep') {
+                ideal += 20;
+                if (h.coldStartSec === 0) { score += 20; why.push('Always on, no cold starts'); }
+                else if (h.coldStartSec <= 5) { score += 8; caveats.push(`Idle apps wake in about ${h.coldStartSec}s`); }
+                else caveats.push(`Sleeps when idle (about ${h.coldStartSec}s wake-up)`);
+            } else if (h.coldStartSec === 0) why.push('Always on, no cold starts');
+
+            score += Math.min(5, (h.ramValue / 1024) * 3); // tie-breaker
+            return { host: h, score, fit: Math.max(0, Math.min(100, Math.round((score / ideal) * 100))), why, caveats };
+        }
+
         function calculateQuizRecommendations() {
             document.getElementById('quiz-step-container').classList.add('hidden');
             const resultsContainer = document.getElementById('quiz-results-container');
             resultsContainer.classList.remove('hidden');
 
-            let matches = HOSTS_DATABASE.filter(h => {
-                if (quizAnswers.lang !== 'Docker' && quizAnswers.lang !== 'Static' && !h.languages.includes(quizAnswers.lang)) {
-                    if (!h.docker) return false;
-                }
-                if (quizAnswers.nocard === 'strict' && h.cardRequired) return false;
-                if (quizAnswers.coldStart === 'nosleep' && h.coldStartSec > 0) return false;
-                return true;
-            });
+            const ranked = HOSTS_DATABASE.map(h => scoreHostForQuiz(h, quizAnswers)).filter(Boolean)
+                .sort((x, y) => y.score - x.score);
 
-            if (matches.length === 0) {
-                matches = HOSTS_DATABASE.filter(h => !h.cardRequired);
+            if (ranked.length === 0) {
+                trackEvent('quiz_complete', { host_id: 'none', ...quizAnswers });
+                resultsContainer.innerHTML = `
+                    <div class="text-center space-y-4 bg-slate-950/80 p-6 sm:p-8 rounded-3xl border border-amber-500/30">
+                        <i class="fa-solid fa-circle-info text-3xl text-amber-400"></i>
+                        <h3 class="text-xl font-black text-white">No host meets every hard requirement</h3>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto">Try allowing card verification, or browse everything and filter manually.</p>
+                        <div class="flex justify-center gap-3 pt-2">
+                            <button onclick="initQuizWizard()" class="px-5 py-2.5 btn-primary font-bold rounded-xl text-xs">Retake Quiz</button>
+                            <button onclick="switchView('explore')" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold border border-slate-800 rounded-xl text-xs">Browse all hosts</button>
+                        </div>
+                    </div>`;
+                return;
             }
 
-            const topMatch = matches[0] || HOSTS_DATABASE[0];
+            const top = ranked[0], others = ranked.slice(1, 3);
+            const topMatch = top.host;
             trackEvent('quiz_complete', { host_id: topMatch.id, ...quizAnswers });
+            const fitColor = f => f >= 85 ? 'emerald' : f >= 65 ? 'amber' : 'red';
+            const list = (items, icon, color) => items.map(t => `<li class="flex items-start gap-2"><i class="fa-solid ${icon} text-${color}-400 text-[10px] mt-1"></i><span>${escapeHtml(t)}</span></li>`).join('');
 
             resultsContainer.innerHTML = `
-                <div class="text-center space-y-4 bg-slate-950/80 p-6 sm:p-8 rounded-3xl border border-emerald-500/30">
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                        Top Matched Host Platform
-                    </span>
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-3xl">
-                        <i class="${topMatch.logo}"></i>
+                <div class="space-y-4 bg-slate-950/80 p-6 sm:p-8 rounded-3xl border border-brand-500/30">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold text-brand-400 uppercase tracking-widest bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">Top match</span>
+                        <span class="text-xs font-bold text-${fitColor(top.fit)}-400" title="How closely this host meets your answers">${top.fit}% fit</span>
                     </div>
-                    <h3 class="text-2xl font-black text-white">${topMatch.name}</h3>
-                    <p class="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">${topMatch.tagline}</p>
-
-                    <div class="flex justify-center gap-2 text-xs py-2">
-                        <span class="bg-slate-900 px-3 py-1 rounded-lg border border-slate-800 text-slate-300">
-                            <strong>RAM:</strong> ${topMatch.ram}
-                        </span>
-                        <span class="bg-slate-900 px-3 py-1 rounded-lg border border-slate-800 text-slate-300">
-                            <strong>Card Required:</strong> ${topMatch.cardRequired ? 'Yes' : 'No'}
-                        </span>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-2xl shrink-0"><i class="${topMatch.logo}"></i></div>
+                        <div>
+                            <h3 class="text-2xl font-black text-white">${topMatch.name}</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">${topMatch.tagline}</p>
+                        </div>
                     </div>
+                    <div class="grid sm:grid-cols-2 gap-4 text-xs text-slate-300">
+                        <div><div class="text-[10px] uppercase font-bold text-slate-500 mb-1.5">Why it fits</div><ul class="space-y-1.5">${list(top.why, 'fa-check', 'emerald') || '<li class="text-slate-500">Meets your hard requirements</li>'}</ul></div>
+                        <div><div class="text-[10px] uppercase font-bold text-slate-500 mb-1.5">Trade-offs</div><ul class="space-y-1.5">${list(top.caveats, 'fa-triangle-exclamation', 'amber') || '<li class="text-slate-500">None found for your answers</li>'}</ul></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 items-center">${billingBadge(topMatch)}<span class="text-[11px]">${freshnessBadge(topMatch)}</span></div>
 
-                    <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
-                        <button onclick="openGuideModal('${topMatch.id}')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition">
-                            Open Setup Guide
-                        </button>
-                        <button onclick="initQuizWizard()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold border border-slate-800 rounded-xl text-xs transition">
-                            Retake Quiz
-                        </button>
+                    ${others.length ? `
+                    <div class="pt-3 border-t border-slate-800 space-y-2">
+                        <div class="text-[10px] uppercase font-bold text-slate-500">Runners-up</div>
+                        ${others.map(o => `
+                            <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs">
+                                <div class="flex items-center gap-2 min-w-0"><i class="${o.host.logo}"></i><strong class="text-slate-100">${o.host.name}</strong><span class="text-slate-500 truncate">${escapeHtml(o.caveats[0] || o.why[0] || '')}</span></div>
+                                <div class="flex items-center gap-3 shrink-0"><span class="font-bold text-${fitColor(o.fit)}-400">${o.fit}%</span><button onclick="openGuideModal('${o.host.id}')" class="text-brand-400 hover:underline">Guide</button></div>
+                            </div>`).join('')}
+                    </div>` : ''}
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button onclick="openGuideModal('${topMatch.id}')" class="px-5 py-2.5 btn-primary font-bold rounded-xl text-xs transition">Open Setup Guide</button>
+                        ${ranked.length > 1 ? `<button onclick="compareQuizResults()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 rounded-xl text-xs transition"><i class="fa-solid fa-code-compare mr-1.5"></i>Compare top ${Math.min(3, ranked.length)}</button>` : ''}
+                        <button onclick="initQuizWizard()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold border border-slate-800 rounded-xl text-xs transition">Retake Quiz</button>
                     </div>
                 </div>
             `;
+            window.__quizTopIds = ranked.slice(0, 3).map(r => r.host.id);
         }
 
-        function copyToClipboard(text) {
+        function compareQuizResults() {
+            compareIds = (window.__quizTopIds || []).slice(0, MAX_COMPARE);
+            updateCompareUI();
+            syncUrl();
+            openCompareModal();
+        }
+
+        function copyToClipboard(text, message) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
             document.body.appendChild(textarea);
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast("Code snippet copied!");
+                showToast(message || "Code snippet copied!");
             } catch (err) {
                 showToast("Failed to copy.");
             }
@@ -1251,7 +1674,7 @@
         function showToast(msg) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl pointer-events-auto flex items-center space-x-2 transition-all transform duration-200 translate-y-2';
+            toast.className = 'btn-primary text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl pointer-events-auto flex items-center space-x-2 transition-all transform duration-200 translate-y-2';
             toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> <span>${msg}</span>`;
             container.appendChild(toast);
             setTimeout(() => {

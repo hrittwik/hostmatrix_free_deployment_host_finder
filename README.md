@@ -76,3 +76,9 @@ Add an `affiliateUrl` to any entry in `HOSTS_DATABASE` to use a referral link in
 The app loads Tailwind CSS, Font Awesome, and Google Fonts from external CDNs, so those services must be reachable in the visitor's browser.
 
 Hosting plan details in the directory can change; verify current limits and terms with each provider before relying on them.
+## Data maintenance
+
+Host data lives in `HOSTS_DATABASE` in `index.html`. Each host has `sourceUrl` (official limits page), `verifiedAt` (`YYYY-MM-DD` of your last manual check) and `limits` (`bandwidth`, `buildMinutes`, `storage`; leave `null` if unknown).
+
+- `node scripts/check-freshness.mjs [--strict]` lists hosts that are unverified or older than 90 days (also runs weekly in GitHub Actions).
+- `node scripts/build-stack-pages.mjs` regenerates the per-stack landing pages (`free-<stack>-hosting.html`) and `sitemap.xml`. **Run it and commit the output after editing host data.**
