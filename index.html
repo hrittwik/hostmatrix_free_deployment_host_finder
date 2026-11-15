@@ -33,25 +33,58 @@
         "description": "Directory for discovering and comparing free cloud hosting platforms for every language and stack."
     }
     </script>
-
-    <!-- Google Analytics 4 + Consent Mode v2. Replace G-XXXXXXXXXX with your Measurement ID. -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        // Deny ad/analytics storage by default in the EEA, UK and Switzerland until the
-        // Google CMP (AdSense > Privacy & messaging) records the visitor's choice.
-        gtag('consent', 'default', {
-            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
-            region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
-            wait_for_update: 500
-        });
-        gtag('consent', 'default', {
-            ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
-        });
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
+    <!-- FAQPage markup: keep in sync with the visible FAQ section below -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Which free hosting platforms don't require a credit card?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Render, PythonAnywhere, Vercel, Koyeb, Cloudflare Pages, Netlify, GitHub Pages, InfinityFree, Shuttle.rs and Hugging Face Spaces let you deploy on their free tier without adding a card. Use the No Credit Card Required filter above to see the current list."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a cold start on free hosting?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Many free tiers put your app to sleep after a period of inactivity. The next request has to wake the app up, which can take anywhere from a few seconds to about a minute. Platforms marked No Cold Start keep your app running or serve static files from a CDN, so there is no wake-up delay."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Where can I host a Python app (Flask, Django, FastAPI) for free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "PythonAnywhere is built specifically for Python and stays active without a card. Render, Koyeb and Hugging Face Spaces also run Python web apps, and Vercel supports Python serverless functions. Select the Python category to compare them side by side."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I deploy a Docker container for free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Render, Koyeb, Fly.io, Hugging Face Spaces and Oracle Cloud's Always Free tier can all run Docker images, which means any language that runs in a container can be hosted. Pick the Docker / Any category to filter for them."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Are these free tier limits up to date?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Providers change their free plans often. HostMatrix summarises each platform's published limits, but always confirm current RAM, sleep policies and database terms on the provider's own pricing page before relying on them."
+                }
+            }
+        ]
+    }
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+
+    <!-- Google Analytics 4 + Google Ads + Consent Mode v2. IDs are set in analytics.js. -->
+    <script src="/analytics.js"></script>
 
     <!-- Google AdSense. Replace ca-pub-0000000000000000 with your publisher ID (both lines). -->
     <meta name="google-adsense-account" content="ca-pub-0000000000000000">
@@ -1127,10 +1160,6 @@
             else if (host.coldStartSec === 0 && !host.cardRequired) text = 'Always on · no card';
             if (!text) return '';
             return `<span class="absolute -top-3 right-4 bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-onaccent text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow">${text}</span>`;
-        }
-
-        function trackEvent(name, params) {
-            if (typeof gtag === 'function') gtag('event', name, params || {});
         }
 
         // Ad units inside hidden views have zero width, so each one is pushed the first time its view is shown.

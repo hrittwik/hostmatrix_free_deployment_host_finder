@@ -47,6 +47,22 @@ function page(cat, slug, label, hosts) {
     '@context': 'https://schema.org', '@type': 'ItemList', name: `Free ${label} hosting platforms`, url,
     itemListElement: hosts.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.name, url: h.url }))
   };
+  const names = a => a.map(h => h.name).join(', ');
+  const best = hosts[0];
+  const faq = [
+    [`Where can I host a ${label} app for free?`, `${hosts.length} platforms offer a free tier that runs ${label}: ${names(hosts)}. ${best.name} is listed first because it ${best.cardRequired ? 'offers the most memory' : 'needs no credit card and offers the most memory among those'}.`],
+    [`Which free ${label} hosting needs no credit card?`, noCard.length ? `${noCard.map(h => h.name).join(', ')} ${noCard.length === 1 ? 'lets' : 'let'} you deploy ${label} without adding a card.` : `None of the listed ${label} platforms is confirmed to work without a credit card.`],
+    [`Which free ${label} hosting has no cold starts?`, alwaysOn.length ? `${alwaysOn.map(h => h.name).join(', ')} ${alwaysOn.length === 1 ? 'stays' : 'stay'} always on, so there is no wake-up delay after idle periods.` : `Every listed ${label} free tier sleeps when idle, so expect a wake-up delay on the first request.`]
+  ];
+  const ld2 = {
+    '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'HostMatrix', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: `Free ${label} hosting`, item: url } ] },
+      { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'WebPage', name: title, url, dateModified: TODAY, isPartOf: { '@type': 'WebSite', name: 'HostMatrix', url: `${SITE}/` } }
+    ]
+  };
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,6 +78,10 @@ function page(cat, slug, label, hosts) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og-image.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld2)}</script>
+<script src="/analytics.js"></script>
+<meta name="google-adsense-account" content="ca-pub-0000000000000000">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/theme.css">
 <script>
 // Same theme logic as theme.js (without Tailwind): stored choice, else OS preference; set before first paint.
@@ -94,8 +114,10 @@ nav.stacks{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:2rem;font-size:
 <div class="wrap glass-panel"><table>
 <thead><tr><th>Platform</th><th>Credit card</th><th>Memory</th><th>Idle behaviour</th><th>Free database</th><th>Data</th></tr></thead>
 <tbody>
-${hosts.map(h => `<tr><td><a href="${esc(h.url)}" rel="noopener noreferrer"><strong>${esc(h.name)}</strong></a><br><span class="mut">${esc(h.tagline)}</span></td><td class="${h.cardRequired ? 'warn' : 'ok'}">${h.cardRequired ? 'Required' : 'Not required'}</td><td>${esc(h.ram)}</td><td>${esc(wake(h))}<br><span class="mut">${esc(h.sleep)}</span></td><td>${esc(h.database)}</td><td class="mut">${h.sourceUrl ? `<a href="${esc(h.sourceUrl)}" rel="noopener noreferrer">${verified(h)}</a>` : verified(h)}</td></tr>`).join('\n')}
+${hosts.map(h => `<tr><td><a href="${esc(h.url)}" rel="noopener noreferrer" onclick="trackEvent(\'host_click\',{host_id:\'${esc(h.id)}\',location:\'stack_page\'})"><strong>${esc(h.name)}</strong></a><br><span class="mut">${esc(h.tagline)}</span></td><td class="${h.cardRequired ? 'warn' : 'ok'}">${h.cardRequired ? 'Required' : 'Not required'}</td><td>${esc(h.ram)}</td><td>${esc(wake(h))}<br><span class="mut">${esc(h.sleep)}</span></td><td>${esc(h.database)}</td><td class="mut">${h.sourceUrl ? `<a href="${esc(h.sourceUrl)}" rel="noopener noreferrer">${verified(h)}</a>` : verified(h)}</td></tr>`).join('\n')}
 </tbody></table></div>
+<h2>Frequently asked questions</h2>
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <p class="mut" style="font-size:.85rem">Free tiers change often. Always confirm limits on the provider's own pricing page (linked under "Data") before you deploy. HostMatrix is independent and not affiliated with any listed provider.</p>
 <nav class="stacks" aria-label="Other stacks">${STACKS.filter(x => x[1] !== slug).map(x => `<a href="/free-${x[1]}-hosting">Free ${esc(x[2])} hosting</a>`).join('')}</nav>
 </main>
