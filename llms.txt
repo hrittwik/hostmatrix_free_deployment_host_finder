@@ -1,9 +1,9 @@
-# HostMatrix
+# freedeploy
 
-> HostMatrix is an independent directory that compares free cloud hosting tiers (Render, Vercel, Koyeb, Fly.io, Cloudflare Pages, Netlify, PythonAnywhere and more) by language, credit-card requirement, cold starts, memory and free databases. Data is checked manually against each provider's pricing page and shows a "verified" date.
+> freedeploy is an independent directory that compares free cloud hosting tiers (Render, Vercel, Koyeb, Fly.io, Cloudflare Pages, Netlify, PythonAnywhere and more) by language, credit-card requirement, cold starts, memory and free databases. Each listing links to provider documentation and shows its verification status.
 
 ## Pages
-- [Home: interactive directory, comparison matrix and hosting wizard](https://hostmatrix.bunon.xyz/)
+- [Home: interactive directory, comparison matrix and project matcher](https://hostmatrix.bunon.xyz/)
 - [Free Python hosting](https://hostmatrix.bunon.xyz/free-python-hosting)
 - [Free Node.js hosting](https://hostmatrix.bunon.xyz/free-nodejs-hosting)
 - [Free Go hosting](https://hostmatrix.bunon.xyz/free-go-hosting)
@@ -17,4 +17,4 @@
 
 ## Notes
 - Free tiers change often; always confirm limits on the provider's own page (linked from each row).
-- HostMatrix is not affiliated with any listed provider. Some outbound links may be affiliate links, marked rel="sponsored".
+- freedeploy is not affiliated with any listed provider. Some outbound links may be affiliate links, marked rel="sponsored".

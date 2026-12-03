@@ -1,0 +1,10 @@
+/.agents/
+/.aws/
+/.codex/
+/.git/
+/.github/
+/.vercel/
+/scripts/
+/README.md
+/node_modules/
+.env*

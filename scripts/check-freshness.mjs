@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const MAX_AGE_DAYS = 90;
 const strict = process.argv.includes('--strict');
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../hosts.js', import.meta.url), 'utf8');
 
 const blocks = [...html.matchAll(/\bid: "([^"]+)",\s*\n\s*name: "[^"]+"[\s\S]*?(?=\n\s*\{\s*\n\s*id: "|\n\s*\];)/g)];
 const problems = [];
