@@ -34,15 +34,19 @@ const STACKS = [
 ];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const verified = h => h.plan?.checkedAt || h.verifiedAt ? `Limits checked ${h.plan?.checkedAt || h.verifiedAt}` : 'Verification pending';
-const wake = h => h.sleep;
+function checkedPlan(host) {
+  const date = host.plan?.checkedAt || host.verifiedAt;
+  const checked = date ? `<time datetime="${esc(date)}">${esc(date)}</time>` : 'Verification pending';
+  const source = host.plan?.url || host.sourceUrl;
+  return source ? `${checked}<br><a href="${esc(source)}">Plan limits</a>` : checked;
+}
 
 function page(cat, slug, label, hosts) {
   const title = `Free ${label} Hosting: ${hosts.length} Platforms Compared | freedeploy`;
   const noCard = hosts.filter(h => h.cardRequired === false);
   const alwaysOn = hosts.filter(h => h.coldStartSec === 0);
   const url = `${SITE}/free-${slug}-hosting`;
-  const desc = `Compare ${hosts.length} free ${label} hosting platforms by credit card requirement, memory, cold starts and free databases. ${noCard.length} need no card.`;
+  const desc = `Compare ${hosts.length} free ${label} hosting platforms by idle behavior, card requirements, database availability, and billing limits. ${noCard.length} need no card.`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'ItemList', name: `Free ${label} hosting platforms`, url,
     itemListElement: hosts.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.name, url: h.url }))
@@ -58,7 +62,6 @@ function page(cat, slug, label, hosts) {
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'freedeploy', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: `Free ${label} hosting`, item: url } ] },
-      { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'WebPage', name: title, url, dateModified: TODAY, isPartOf: { '@type': 'WebSite', name: 'freedeploy', url: `${SITE}/` } }
     ]
   };
@@ -73,29 +76,41 @@ function page(cat, slug, label, hosts) {
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f8f9fd">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:site_name" content="freedeploy">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="article"><meta property="og:site_name" content="freedeploy">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(ld2)}</script>
-<script src="/analytics.js"></script>
+<script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/freedeploy.css">
 <script src="/theme.js"></script>
 </head>
-<body>
+<body data-analytics-stack="${esc(cat)}">
 <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="35" height="35">freedeploy<span>.</span></a><button type="button" class="button icon-button" id="theme" aria-label="Switch color theme"></button></div></header>
 <main class="shell article-page">
-<h1>Free ${esc(label)} hosting: ${hosts.length} platforms compared</h1>
-<p>${hosts.length} free tiers can run ${esc(label)} apps. ${noCard.length} of them need no credit card${noCard.length ? ` (${noCard.map(h => esc(h.name)).join(', ')})` : ''}, and ${alwaysOn.length} are listed with no idle sleep${alwaysOn.length ? ` (${alwaysOn.map(h => esc(h.name)).join(', ')})` : ''}.</p>
-<a class="button primary" href="/#explore?lang=${encodeURIComponent(cat)}">Filter &amp; compare interactively</a>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Hosting comparison"><table>
-<thead><tr><th scope="col">Platform</th><th scope="col">Credit card</th><th scope="col">Free allowance</th><th scope="col">Idle behaviour</th><th scope="col">Free database</th><th scope="col">Data</th></tr></thead>
+<h1>Where can I ${cat === 'Static' ? 'host a static site' : `deploy ${esc(label)}`} for free?</h1>
+<p>Compare ${hosts.length} hosting options for ${esc(label)}. ${noCard.length ? `${noCard.length} support signup without a credit card. ` : ''}Check how each plan handles idle traffic, database limits, and usage beyond the free allowance.</p>
+<a class="button primary" href="/#quiz?stack=${encodeURIComponent(cat)}">Compare hosts for my app</a>
+<h2>Free ${esc(label)} hosting compared</h2>
+<div class="table-wrap guide-table" tabindex="0" role="region" aria-label="${esc(label)} hosting comparison"><table>
+<caption class="sr-only">Free ${esc(label)} hosting limits and sources</caption>
+<thead><tr><th scope="col">Decision factor</th>${hosts.map(h => `<th scope="col">${esc(h.name)}</th>`).join('')}</tr></thead>
 <tbody>
-${hosts.map(h => `<tr><td><a href="${esc(h.url)}" rel="noopener noreferrer" onclick="trackEvent(\'host_click\',{host_id:\'${esc(h.id)}\',location:\'stack_page\'})"><strong>${esc(h.name)}</strong></a><br><span>${esc(h.tagline)}</span></td><td class="${h.cardRequired ? 'warn' : 'ok'}">${h.cardRequired === null ? 'May be requested' : h.cardRequired ? 'Required' : 'Not required'}</td><td>${esc(h.plan?.allowance || h.ram)}</td><td>${esc(wake(h))}</td><td>${esc(h.database)}</td><td>${h.sourceUrl ? `<a href="${esc(h.plan?.url || h.sourceUrl)}" rel="noopener noreferrer">${verified(h)}</a>` : verified(h)}</td></tr>`).join('\n')}
+${[
+  ['Free allowance', h => `<strong>${esc(h.plan?.allowance || 'See provider plan limits')}</strong>`],
+  ['Idle behavior', h => esc(h.sleep)],
+  ['Credit card', h => `<span class="comparison-status ${h.cardRequired === false ? 'positive' : 'caution'}">${h.cardRequired === null ? 'May be requested' : h.cardRequired ? 'Card required' : 'No card required'}</span>`],
+  ['Database', h => esc(h.database)],
+  ['When charges can start', h => esc(h.plan?.overage || 'See provider billing terms')],
+  ['Plan checked', checkedPlan],
+  ['Provider website', h => `<a href="${esc(h.url)}" data-provider-guide="${esc(h.id)}" target="_blank" rel="noopener noreferrer">Visit ${esc(h.name)}</a>`]
+].map(([label, value]) => `<tr><th scope="row">${label}</th>${hosts.map(h => `<td>${value(h)}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>
-<h2>Frequently asked questions</h2>
+<aside class="guide-ad" data-guide-ad aria-label="Advertisement" hidden></aside>
+${cat === 'Python' ? '<p><a href="/deploy/fastapi.html">Compare free FastAPI hosting</a></p>\n' : ''}<h2>Frequently asked questions</h2>
 ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
-<p>Free tiers change often. Always confirm limits on the provider's own pricing page (linked under "Data") before you deploy. freedeploy is independent and not affiliated with any listed provider.</p>
+<p>Free tiers change often. Always confirm limits on the provider's own pricing page (linked in the comparison) before you deploy. freedeploy is independent and not affiliated with any listed provider.</p>
 <nav class="article-links" aria-label="Other stacks">${STACKS.filter(x => x[1] !== slug).map(x => `<a href="/free-${x[1]}-hosting.html">Free ${esc(x[2])} hosting</a>`).join('')}</nav>
 </main>
 </body>
@@ -112,6 +127,7 @@ for (const [cat, slug, label] of STACKS) {
   urls.push({ loc: `${SITE}/free-${slug}-hosting`, freq: 'monthly', pri: '0.8' });
   console.log(`free-${slug}-hosting.html  (${hosts.length} hosts)`);
 }
+urls.push({ loc: `${SITE}/deploy/fastapi`, freq: 'monthly', pri: '0.8' });
 urls.push({ loc: `${SITE}/privacy`, freq: 'yearly', pri: '0.3' });
 writeFileSync(new URL('sitemap.xml', ROOT), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where to Deploy FastAPI for Free | freedeploy</title>
+  <meta name="description" content="Compare free FastAPI hosting on Render, Railway, Koyeb, and Google Cloud Run by sleep limits, credit cards, databases, and when charges start.">
+  <link rel="canonical" href="https://hostmatrix.bunon.xyz/deploy/fastapi">
+  <meta property="og:site_name" content="freedeploy">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Where to Deploy FastAPI for Free">
+  <meta property="og:description" content="Compare sleep limits, database access, and what happens when you hit a free-tier quota.">
+  <meta property="og:url" content="https://hostmatrix.bunon.xyz/deploy/fastapi">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"freedeploy","item":"https://hostmatrix.bunon.xyz/"},{"@type":"ListItem","position":2,"name":"Free FastAPI hosting","item":"https://hostmatrix.bunon.xyz/deploy/fastapi"}]}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/freedeploy.css">
+  <script src="/theme.js"></script>
+  <script src="/analytics.js" defer></script>
+</head>
+<body data-analytics-page="fastapi">
+  <header class="topbar"><div class="shell topbar-inner">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="35" height="35">freedeploy<span>.</span></a>
+    <button type="button" class="button icon-button" id="theme" aria-label="Switch color theme"></button>
+  </div></header>
+  <main class="shell article-page">
+    <h1>Where can I deploy FastAPI for free?</h1>
+    <p>Start with Render for a small API that can tolerate waking up after idle time. Try Railway if you want the app and its database in one project. Consider Cloud Run for containers with intermittent traffic if you can enable billing.</p>
+    <a class="button primary" href="/#quiz?framework=fastapi">Compare hosts for my app</a>
+    <h2>Free FastAPI hosting compared</h2>
+    <div class="table-wrap guide-table" tabindex="0" role="region" aria-label="FastAPI hosting comparison">
+      <table>
+        <caption class="sr-only">FastAPI free plans, limits, and deployment guides</caption>
+        <thead><tr><th scope="col">Decision factor</th><th scope="col">Render</th><th scope="col">Railway</th><th scope="col">Koyeb</th><th scope="col">Cloud Run</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Free allowance</th><td><strong>750 instance hours</strong> per workspace per month.</td><td><strong>$1/month</strong> in shared usage. New accounts get a one-time $5 trial for up to 30 days.</td><td><strong>One free web instance</strong> with 512 MB RAM in an eligible region.</td><td>Request-based billing includes <strong>2M requests</strong>, 180,000 vCPU-seconds, and 360,000 GiB-seconds per month at the reference pricing.</td></tr>
+          <tr><th scope="row">Idle behavior</th><td>Sleeps after 15 minutes of inactivity. Wake-up takes about a minute.</td><td>Sleeps after 5–10 minutes without outbound traffic on Free.</td><td>Scales to zero after an hour without traffic.</td><td>Can scale to zero with minimum instances set to zero. The next request may wait for startup.</td></tr>
+          <tr><th scope="row">Credit card</th><td><span class="comparison-status positive">No card required</span></td><td><span class="comparison-status positive">No card required</span></td><td><span class="comparison-status caution">Card required</span></td><td><span class="comparison-status caution">Billing account required</span><p>Trial signup requires a valid payment method.</p></td></tr>
+          <tr><th scope="row">Database</th><td>Free Postgres has 1 GB of storage and expires after 30 days. Web service disk is ephemeral.</td><td>Postgres, Redis, MySQL, or MongoDB use the shared credit. Free includes one 0.5 GB volume.</td><td>Free Postgres includes 1 GB storage and 5 active hours. Free web instances cannot attach volumes.</td><td>Firestore has a separate free quota. Cloud SQL is separate from Cloud Run’s allowance.</td></tr>
+          <tr><th scope="row">When charges can start</th><td>Instance-hour exhaustion pauses services. With a payment method, bandwidth and build overages can be billed. Without one, services can be suspended or new builds disabled.</td><td>Free services stop when the $1 runs out. Moving to a paid plan can incur charges.</td><td>The designated free instance stays free. Selecting paid resources can incur charges.</td><td>After upgrading to paid billing, excess usage and other resources such as build artifacts or network transfer can be billed.</td></tr>
+          <tr><th scope="row">Plan checked</th>
+            <td><time datetime="2026-12-03">Dec 3, 2026</time><br><a href="https://render.com/docs/free">Free plan limits</a></td>
+            <td><time datetime="2026-12-03">Dec 3, 2026</time><br><a href="https://docs.railway.com/pricing/free-plan">Free plan limits</a></td>
+            <td><time datetime="2026-12-03">Dec 3, 2026</time><br><a href="https://www.koyeb.com/docs/faqs/pricing">Pricing FAQ</a> · <a href="https://www.koyeb.com/docs/reference/instances#free-instances">Instance limits</a></td>
+            <td><time datetime="2026-12-03">Dec 3, 2026</time><br><a href="https://cloud.google.com/run/pricing">Cloud Run pricing</a> · <a href="https://docs.cloud.google.com/free/docs/free-cloud-features">Free program</a></td>
+          </tr>
+          <tr><th scope="row">Deployment guide</th>
+            <td><a data-provider-guide="render" href="https://render.com/docs/deploy-fastapi" target="_blank" rel="noopener noreferrer">FastAPI on Render</a></td>
+            <td><a data-provider-guide="railway" href="https://railway.com/guides/fastapi" target="_blank" rel="noopener noreferrer">FastAPI on Railway</a></td>
+            <td><a data-provider-guide="koyeb" href="https://www.koyeb.com/docs/deploy/fastapi" target="_blank" rel="noopener noreferrer">FastAPI on Koyeb</a></td>
+            <td><a data-provider-guide="google-cloud" href="https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-fastapi-service" target="_blank" rel="noopener noreferrer">FastAPI on Cloud Run</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="guide-ad" data-guide-ad aria-label="Advertisement" hidden></aside>
+    <h2>Before you deploy</h2>
+    <p>Use an external datastore if your API writes files or needs durable data. Test the first request after an idle period and check the provider’s usage dashboard after a few requests. A service that wakes on its next request can work for demos and personal projects where occasional startup delay is acceptable.</p>
+    <nav class="article-links" aria-label="More hosting resources"><a href="/free-python-hosting.html">Browse Python hosts</a><a href="/#quiz?framework=fastapi">Find a FastAPI host</a></nav>
+  </main>
+</body>
+</html>

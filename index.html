@@ -4,20 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f9fd">
-  <title>freedeploy — Find free hosting for your project</title>
-  <meta name="description" content="Find and compare free hosting by stack, card requirements, idle behavior, and database limits.">
+  <title>Free Hosting for Web Apps, APIs &amp; Docker | freedeploy</title>
+  <meta name="description" content="Compare free hosting for static sites, APIs, and Docker apps. Find plans by stack, credit card requirements, sleep rules, database limits, and billing.">
   <link rel="canonical" href="https://hostmatrix.bunon.xyz/">
   <meta property="og:title" content="freedeploy — Find free hosting for your project">
   <meta property="og:description" content="Compare free tiers and find the right place to deploy.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="freedeploy">
+  <meta name="twitter:card" content="summary">
   <meta property="og:url" content="https://hostmatrix.bunon.xyz/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"freedeploy","url":"https://hostmatrix.bunon.xyz/","description":"A directory for comparing free hosting limits and finding a host for your project."}
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="freedeploy.css">
   <script src="theme.js"></script>
-  <script src="analytics.js" defer></script>
+  <script src="/analytics.js" defer></script>
   <script src="hosts.js" defer></script>
   <script src="freedeploy.js" defer></script>
 </head>
@@ -83,26 +88,49 @@
       <noscript><p>Enable JavaScript to use filters and comparison. The stack guides below work without it.</p></noscript>
     </section>
     <section id="finder" hidden aria-labelledby="finder-title">
-      <div class="finder-intro"><h1 id="finder-title">Find your deploy match.</h1><p>Tell us what you’re shipping and which limits you can work with.</p></div>
+      <div class="finder-intro"><h1 id="finder-title" tabindex="-1">Find your deploy match.</h1><p>Tell us what you’re shipping and which limits you can work with.</p></div>
       <form id="match-form" class="finder-form">
-        <label for="project">What are you deploying?</label>
-        <select id="project" required>
-          <option value="">Choose a workload</option><option value="static">Static site or portfolio</option><option value="api">Web app or API</option><option value="container">Docker container</option><option value="worker">Always-running background worker</option>
-        </select>
-        <div id="match-stack-field" hidden><label for="match-stack">What stack are you using?</label><select id="match-stack"></select></div>
-        <fieldset><legend>What do you need?</legend>
-          <label><input type="checkbox" name="nocard"> No credit card</label>
-          <label><input type="checkbox" name="nosleep"> No idle sleep</label>
-          <label><input type="checkbox" name="db"> Free database</label>
+        <p id="match-framework" hidden><strong>FastAPI</strong> · Python web app or API</p>
+        <div class="wizard-progress"><span id="wizard-progress-label"></span><progress id="wizard-progress" aria-label="Wizard progress"></progress></div>
+        <fieldset data-match-step="workload">
+          <legend tabindex="-1">What are you deploying?</legend>
+          <div class="wizard-options">
+            <label><input type="radio" name="project" value="static" required><span><strong>Static site</strong><small>Portfolio, docs, or a frontend with no server runtime</small></span></label>
+            <label><input type="radio" name="project" value="api"><span><strong>Web app or API</strong><small>A site or API with server-side code</small></span></label>
+            <label><input type="radio" name="project" value="container"><span><strong>Docker container</strong><small>An app built from a Dockerfile or image</small></span></label>
+            <label><input type="radio" name="project" value="worker"><span><strong>Background worker</strong><small>A bot or process that needs to keep running</small></span></label>
+          </div>
         </fieldset>
-        <button class="button primary" type="submit">Show recommendations</button>
+        <fieldset data-match-step="stack" hidden>
+          <legend tabindex="-1">What stack are you using?</legend>
+          <div class="wizard-stack-fields">
+            <label for="match-stack">Language or runtime</label>
+            <select id="match-stack"></select>
+            <label for="match-tech">Framework <span>(optional)</span></label>
+            <select id="match-tech"></select>
+            <p>Choose a framework to prioritize hosts with listed support. Leave it open to compare by language.</p>
+          </div>
+        </fieldset>
+        <fieldset data-match-step="requirements" hidden>
+          <legend tabindex="-1">What do you need?</legend>
+          <p>Choose any requirements that apply.</p>
+          <div class="wizard-options">
+            <label><input type="checkbox" name="nocard"><span><strong>No credit card</strong><small>Choose a provider that offers free signup without one.</small></span></label>
+            <label id="match-nosleep"><input type="checkbox" name="nosleep"><span><strong>No idle sleep</strong><small>Avoid providers that pause the app when it’s inactive.</small></span></label>
+            <label><input type="checkbox" name="db"><span><strong>Free database</strong><small>Include providers that offer database usage within the free tier.</small></span></label>
+          </div>
+        </fieldset>
+        <div class="wizard-actions">
+          <button class="button" type="button" id="wizard-back" hidden>Back</button>
+          <button class="button primary" type="submit" id="wizard-next">Continue</button>
+        </div>
       </form>
       <section id="match-results" aria-labelledby="match-title" hidden></section>
     </section>
     <footer class="footer">
       <div><a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30">freedeploy<span>.</span></a><p>Independent hosting directory. Confirm plan limits with the provider before deploying.</p></div>
       <details><summary>Stack guides</summary><nav aria-label="Stack guides"><a href="/free-static-hosting.html">Static</a><a href="/free-nodejs-hosting.html">Node.js</a><a href="/free-python-hosting.html">Python</a><a href="/free-docker-hosting.html">Docker</a><a href="/free-go-hosting.html">Go</a><a href="/free-rust-hosting.html">Rust</a><a href="/free-java-hosting.html">Java</a><a href="/free-php-hosting.html">PHP</a><a href="/free-ruby-hosting.html">Ruby</a><a href="/free-dotnet-hosting.html">.NET</a></nav></details>
-      <a href="/privacy.html">Privacy</a>
+      <div class="footer-links"><a href="/deploy/fastapi.html">FastAPI hosting</a><a href="/privacy.html">Privacy</a></div>
     </footer>
   </main>
   <aside id="compare-tray" class="compare-tray" aria-label="Selected platforms" hidden></aside>
